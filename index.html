@@ -562,7 +562,7 @@
                     Ada na Michango
                 </h2>
                 <p class="text-base md:text-lg text-gray-600 max-w-3xl mx-auto" data-i18n="fees.desc">
-                    [Ingiza Maelezo Mafupi Kuhusu Ada na Michango Hapa - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]
+                    Ada yetu ni ya usawa na nafuu kwa wote: TZS 5,000 kwa mwezi kwa kila mwanafunzi wa rika zote, bila ubaguzi wa darasa au hatua ya masomo. Malipo ya robo mwaka, nusu mwaka au mwaka mzima yanaruhusiwa kwa urahisi wa mzazi au mlezi.
                 </p>
                 <div class="mt-6 w-24 h-1 bg-accent mx-auto rounded-full"></div>
             </div>
@@ -574,69 +574,122 @@
                         Kila Mwezi
                     </button>
                     <button class="fee-toggle px-6 py-2 rounded-full font-medium transition-all duration-300 text-charcoal hover:bg-primary hover:text-white" data-period="termly" data-i18n="fees.termly">
-                        Kila Muhula
+                        Robo Mwaka
                     </button>
                     <button class="fee-toggle px-6 py-2 rounded-full font-medium transition-all duration-300 text-charcoal hover:bg-primary hover:text-white" data-period="annually" data-i18n="fees.annually">
-                        Kila Mwaka
+                        Mwaka Mzima
                     </button>
                 </div>
             </div>
 
-            <!-- Fees Table -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden fade-in">
+            <!-- Selected Amount -->
+            <div class="text-center mb-10 fade-in">
+                <div class="inline-flex flex-col items-center bg-white rounded-xl shadow-lg px-8 py-6 border border-gray-100">
+                    <span class="text-sm font-semibold text-gray-600 mb-1">Ada kwa mwanafunzi mmoja</span>
+                    <span class="text-2xl md:text-3xl font-bold text-primary fee-amount" data-monthly="TZS 5,000" data-termly="TZS 15,000" data-annually="TZS 60,000">TZS 5,000</span>
+                    <span class="text-xs text-gray-500 mt-1">Mwezi 1 · Robo mwaka · Mwaka mzima</span>
+                </div>
+            </div>
+
+            <!-- Per-student breakdown -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden fade-in mb-12">
                 <div class="overflow-x-auto">
                     <table class="w-full">
                         <thead class="bg-gradient-to-r from-primary to-darkGreen text-white">
                             <tr>
-                                <th class="px-4 md:px-6 py-4 text-left font-semibold text-sm md:text-base" data-i18n="fees.level">Kiwango cha Masomo</th>
-                                <th class="px-4 md:px-6 py-4 text-center font-semibold text-sm md:text-base" data-i18n="fees.entry">Ada ya Kiingilio</th>
-                                <th class="px-4 md:px-6 py-4 text-center font-semibold text-sm md:text-base fee-amount" data-monthly="[Mwezi TSH]" data-termly="[Muhula TSH]" data-annually="[Mwaka TSH]" data-i18n="fees.amount">Ada Kila Mwezi</th>
-                                <th class="px-4 md:px-6 py-4 text-center font-semibold text-sm md:text-base" data-i18n="fees.others">Michango Mingine</th>
+                                <th class="px-4 md:px-6 py-4 text-left font-semibold text-sm md:text-base" data-i18n="fees.level">Kipindi cha Malipo</th>
+                                <th class="px-4 md:px-6 py-4 text-center font-semibold text-sm md:text-base" data-i18n="fees.amount">Kiasi</th>
                                 <th class="px-4 md:px-6 py-4 text-center font-semibold text-sm md:text-base" data-i18n="fees.notes">Maelezo</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
                             <tr class="hover:bg-cream transition-colors duration-200">
-                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Darasa la Awali (Nursery)</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base fee-amount" data-monthly="[Mwezi TSH]" data-termly="[Muhula TSH]" data-annually="[Mwaka TSH]">[Mwezi TSH]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Maelezo]</td>
+                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Mwezi 1</td>
+                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base">TZS 5,000</td>
+                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">Rika zote, bila ubaguzi wa darasa au hatua ya masomo</td>
                             </tr>
                             <tr class="hover:bg-cream transition-colors duration-200 bg-gray-50">
-                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Darasa la Kwanza - Pili</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base fee-amount" data-monthly="[Mwezi TSH]" data-termly="[Muhula TSH]" data-annually="[Mwaka TSH]">[Mwezi TSH]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Maelezo]</td>
+                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Robo Mwaka (Miezi 3)</td>
+                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base">TZS 15,000</td>
+                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">Malipo ya miezi mitatu kwa mwanafunzi mmoja</td>
                             </tr>
                             <tr class="hover:bg-cream transition-colors duration-200">
-                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Darasa la Tatu - Tano</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base fee-amount" data-monthly="[Mwezi TSH]" data-termly="[Muhula TSH]" data-annually="[Mwaka TSH]">[Mwezi TSH]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Maelezo]</td>
+                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Nusu Mwaka (Miezi 6)</td>
+                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base">TZS 30,000</td>
+                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">Malipo ya miezi sita kwa mwanafunzi mmoja</td>
                             </tr>
                             <tr class="hover:bg-cream transition-colors duration-200 bg-gray-50">
-                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Darasa la Sita - Nane</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base fee-amount" data-monthly="[Mwezi TSH]" data-termly="[Muhula TSH]" data-annually="[Mwaka TSH]">[Mwezi TSH]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Maelezo]</td>
-                            </tr>
-                            <tr class="hover:bg-cream transition-colors duration-200">
-                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Vijana (Juu ya Miaka 13)</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base fee-amount" data-monthly="[Mwezi TSH]" data-termly="[Muhula TSH]" data-annually="[Mwaka TSH]">[Mwezi TSH]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Ingiza Taarifa]</td>
-                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">[Maelezo]</td>
+                                <td class="px-4 md:px-6 py-4 font-medium text-charcoal text-sm md:text-base">Mwaka (Miezi 12)</td>
+                                <td class="px-4 md:px-6 py-4 text-center font-semibold text-primary text-sm md:text-base">TZS 60,000</td>
+                                <td class="px-4 md:px-6 py-4 text-center text-gray-600 text-sm md:text-base">Malipo ya mwaka mzima kwa mwanafunzi mmoja</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+
+            <!-- Family examples -->
+            <h3 class="text-xl md:text-2xl font-bold text-charcoal mb-6 text-center fade-in">Mifano ya Familia (Mwaka Mzima)</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12 fade-in">
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-t-4 border-primary">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Watoto 2</h4>
+                    <p class="text-primary font-semibold mb-1">TZS 10,000/mwezi</p>
+                    <p class="text-gray-600 text-sm">TZS 120,000/mwaka</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-t-4 border-accent">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Watoto 3</h4>
+                    <p class="text-accent font-semibold mb-1">TZS 15,000/mwezi</p>
+                    <p class="text-gray-600 text-sm">TZS 180,000/mwaka</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-t-4 border-gold">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Watoto 4</h4>
+                    <p class="text-gold font-semibold mb-1">TZS 20,000/mwezi</p>
+                    <p class="text-gray-600 text-sm">TZS 240,000/mwaka</p>
+                </div>
+            </div>
+
+            <!-- School estimates -->
+            <h3 class="text-xl md:text-2xl font-bold text-charcoal mb-6 text-center fade-in">Makadirio ya Shule (Miezi 12, Bila Michango)</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12 fade-in">
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-t-4 border-primary">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Wanafunzi 20</h4>
+                    <p class="text-primary font-semibold mb-1">TZS 100,000/mwezi</p>
+                    <p class="text-gray-600 text-sm">TZS 1,200,000/mwaka</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-t-4 border-accent">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Wanafunzi 50</h4>
+                    <p class="text-accent font-semibold mb-1">TZS 250,000/mwezi</p>
+                    <p class="text-gray-600 text-sm">TZS 3,000,000/mwaka</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border-t-4 border-gold">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Wanafunzi 100</h4>
+                    <p class="text-gold font-semibold mb-1">TZS 500,000/mwezi</p>
+                    <p class="text-gray-600 text-sm">TZS 6,000,000/mwaka</p>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="grid sm:grid-cols-2 gap-6 md:gap-8 fade-in">
+                <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-primary">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Usajili na Utaratibu</h4>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">Malipo hufanyika kupitia njia rasmi zilizoainishwa na uongozi wa Madrasatul Ibadu-rrahman.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-accent">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Uthibitisho wa Malipo</h4>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">Baada ya kulipa, tuma jina la mwanafunzi, darasa na mwezi husika kupitia WhatsApp au ofisini ili rekodi ikamilike.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-gold">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Michango ya Hiari (Sadaqah)</h4>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">Wazazi, wahitimu na jamii wanaweza kuchangia ziada kwa ajili ya misahafu, vifaa vya kujifunzia, zawadi au uendeshaji wa chuo.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-darkGreen">
+                    <h4 class="text-lg font-bold text-charcoal mb-2">Disclaimer</h4>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed">Makadirio ya chuo ni ya kihesabu tu na hayajumuishi ada zilizochelewa, misamaha maalum au michango ya hiari.</p>
+                </div>
+            </div>
+
             <p class="text-center text-gray-600 mt-6 text-sm fade-in">
-                <i class="fas fa-info-circle mr-1"></i> <span data-i18n="fees.info">[Ingiza Maelezo Zaidi Kuhusu Malipo - Lorem ipsum dolor sit amet, consectetur adipiscing elit.]</span>
+                <i class="fas fa-info-circle mr-1"></i> <span data-i18n="fees.info">Makadirio ya chuo ni ya kihesabu tu na hayajumuishi ada zilizochelewa, misamaha maalum au michango ya hiari.</span>
             </p>
         </div>
     </section>
