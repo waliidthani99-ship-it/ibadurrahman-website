@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS students (
     madrasa VARCHAR(255) DEFAULT NULL,
     school_leaving_time VARCHAR(100) DEFAULT NULL,
     status ENUM('Pending','Approved','Rejected','Active') NOT NULL DEFAULT 'Pending',
+    payment_status ENUM('pending','paid') NOT NULL DEFAULT 'pending',
     notes TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

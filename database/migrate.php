@@ -74,6 +74,12 @@ if ($statusMeta && strpos($statusMeta['COLUMN_TYPE'], "'Active'") === false) {
     echo "  + extended status enum with 'Active'\n";
 } else { echo "  = status enum ok\n"; }
 
+// 6b. payment_status for the TZS 25,000 application fee
+if (!columnMeta($pdo, 'students', 'payment_status')) {
+    $pdo->exec("ALTER TABLE students ADD COLUMN payment_status ENUM('pending','paid') NOT NULL DEFAULT 'pending' AFTER status");
+    echo "  + added payment_status (default: pending)\n";
+} else { echo "  = payment_status exists\n"; }
+
 // 7. date_of_birth nullable (legacy students may not know it)
 $dobMeta = columnMeta($pdo, 'students', 'date_of_birth');
 if ($statusMeta !== null && $dobMeta && $dobMeta['IS_NULLABLE'] === 'NO') {
