@@ -1,3 +1,7 @@
+# IMPORTANT: deploy this Blueprint as a Docker Web Service.
+# A Render Static Site serves /api/*.php as plain source (binary/octet-stream)
+# and the registration form fails with "Registration failed. Please try again".
+# Set DB_HOST/DB_NAME/DB_USER/DB_PASS to your MySQL instance in the Render dashboard.
 services:
   - type: web
     name: madrasatul-ibadurrahman
@@ -6,6 +10,16 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /contact.html
     envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
       - key: WHATSAPP_ACCESS_TOKEN
         sync: false
       - key: WHATSAPP_PHONE_NUMBER_ID

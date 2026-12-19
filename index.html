@@ -1353,7 +1353,14 @@
                 formData.set('address', document.getElementById('address').value.trim());
                 try {
                     const resp = await fetch('api/register.php', { method: 'POST', body: formData });
-                    const data = await resp.json();
+                    const raw = await resp.text();
+                    let data;
+                    try {
+                        data = JSON.parse(raw);
+                    } catch (parseErr) {
+                        console.error('Registration response was not JSON:', raw.slice(0, 500));
+                        throw new Error(raw.replace(/<[^>]*>/g, '').trim().slice(0, 300) || 'Jibu lisilotarajiwa kutoka kwa server.');
+                    }
                     if (data.success) {
                         const applicantName = document.getElementById('studentName').value.trim();
                         const applicationRef = data.application_reference || data.registration_id || '';
@@ -1370,9 +1377,12 @@
                         document.body.style.overflow = 'hidden';
                     } else {
                         if (data.errors) data.errors.forEach(f => showError(f));
+                        if (data.message) alert(data.message);
+                        else if (!data.errors) alert('Registration failed. Please try again.');
                     }
                 } catch (err) {
-                    alert('Registration failed. Please try again.');
+                    console.error('Registration error:', err);
+                    alert(err.message || 'Registration failed. Please try again.');
                 }
             }
         });
