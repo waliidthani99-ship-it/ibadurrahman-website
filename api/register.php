@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 header("Content-Type: application/json; charset=utf-8");
 require_once __DIR__ . "/../includes/init.php";
 
@@ -35,11 +35,6 @@ if (!empty($errors)) {
 try {
   $pdo = getDbConnection();
 
-  /**
-   * Read the real columns from the live database, then add any of the newer
-   * columns that are still missing. This keeps registration from failing after
-   * a deployment against an older students table.
-   */
   function student_columns(PDO $pdo) {
     $stmt = $pdo->prepare("SELECT COLUMN_NAME FROM information_schema.COLUMNS
                             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'students'");
@@ -51,31 +46,12 @@ try {
     return $columns;
   }
 
-  function add_student_column(PDO $pdo, array &$columns, $name, $definition) {
-    if (isset($columns[$name])) return;
-    try {
-      $pdo->exec("ALTER TABLE students ADD COLUMN $name $definition");
-      $columns[$name] = true;
-    } catch (Throwable $e) {
-      // Column stays missing; the insert below will simply skip it.
-      error_log("Could not add students.$name: " . $e->getMessage());
-    }
-  }
-
-  $columns = student_columns($pdo);
-  add_student_column($pdo, $columns, 'registration_number', "VARCHAR(50) NULL");
-  add_student_column($pdo, $columns, 'student_type', "ENUM('legacy','new') NOT NULL DEFAULT 'new'");
-  add_student_column($pdo, $columns, 'current_class', "VARCHAR(100) NULL");
-  add_student_column($pdo, $columns, 'admission_year', "SMALLINT NULL");
-  add_student_column($pdo, $columns, 'registered_at', "DATETIME NULL");
-  add_student_column($pdo, $columns, 'payment_status', "ENUM('pending','paid') NOT NULL DEFAULT 'pending'");
   $columns = student_columns($pdo);
 
-  // Application reference IBD-YYYY-XXXXXX, unique against existing records.
-  function application_reference(PDO $pdo, array $columns) {
+  function registration_ref(PDO $pdo, array $columns) {
     $year = date('Y');
     do {
-      $ref = 'IBD-' . $year . '-' . strtoupper(bin2hex(random_bytes(3)));
+      $ref = 'REG-' . $year . '-' . strtoupper(bin2hex(random_bytes(3)));
       $exists = false;
       if (isset($columns['registration_id'])) {
         $stmt = $pdo->prepare("SELECT COUNT(*) FROM students WHERE registration_id = ?");
@@ -86,12 +62,11 @@ try {
     return $ref;
   }
 
-  $regId = application_reference($pdo, $columns);
+  $regId = registration_ref($pdo, $columns);
 
   $notesParts = [];
   if ($healthIssues !== "") $notesParts[] = "Health issues/allergies: " . $healthIssues;
   if ($additionalInfo !== "") $notesParts[] = "Additional information: " . $additionalInfo;
-  if (!isset($columns['payment_status'])) $notesParts[] = "Payment status: pending / Haijalipiwa";
   $notes = !empty($notesParts) ? implode("\n\n", $notesParts) : null;
 
   $data = [
@@ -106,18 +81,16 @@ try {
     'address'         => $address,
     'school'          => $schoolName,
     'status'          => 'Pending',
-    'payment_status'  => 'pending',
     'notes'           => $notes,
     'registered_at'   => date('Y-m-d H:i:s'),
   ];
 
-  // Only insert columns that actually exist, so an older schema cannot break us.
   $insert = [];
   foreach ($data as $name => $value) {
     if (isset($columns[$name])) $insert[$name] = $value;
   }
-  if (!isset($insert['registration_id'])) {
-    throw new RuntimeException('Required column students.registration_id is missing');
+  if (empty($insert)) {
+    throw new RuntimeException('No valid student columns found for insert');
   }
 
   $sql = "INSERT INTO students (" . implode(', ', array_keys($insert)) . ")
@@ -127,14 +100,10 @@ try {
 
   echo json_encode([
     "success" => true,
-    "application_reference" => $regId,
-    "registration_id" => $regId,
-    "payment_status" => "pending"
+    "registration_id" => $regId
   ]);
 
 } catch (Throwable $e) {
-  // Temporary diagnostics: log server-side and return the real message so the
-  // exact cause is visible while debugging the live deployment.
   error_log('Registration failed: ' . $e->getMessage());
   http_response_code(500);
   echo json_encode([
